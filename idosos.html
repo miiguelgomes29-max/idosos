@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="font-size-normal">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Digital Sénior — Aprender com Confiança</title>
+    <!-- Carregamento do Tailwind CSS para layout responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonte Inter legível e limpa -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Ícones FontAwesome para clareza visual -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           VARIÁVEIS DE TEMA E ESCALA TIPOGRÁFICA PARA ACESSIBILIDADE SÉNIOR
+           ========================================================================== */
+        :root {
+            --bg-primary: #FAF9F6;        /* Creme / Branco Quente acolhedor */
+            --bg-card: #FFFFFF;           /* Branco puro para cartões */
+            --bg-header: #1E3A5F;         /* Azul-marinho suave */
+            --text-primary: #1A202C;      /* Cinzento muito escuro (alto contraste) */
+            --text-secondary: #334155;    /* Cinzento ardósia legível */
+            --text-on-header: #FFFFFF;
+            --accent-blue: #1E40AF;       /* Azul institucional confiável */
+            --accent-blue-hover: #1E3A8A;
+            --accent-green: #047857;      /* Verde-esmeralda para sucesso */
+            --accent-green-bg: #ECFDF5;
+            --accent-amber: #B45309;      /* Âmbar para avisos */
+            --accent-red: #B91C1C;        /* Vermelho escuro para perigo/burla */
+            --border-color: #CBD5E1;
+            --focus-ring: #2563EB;
+            --base-font-size: 18px;       /* Tamanho base generoso por defeito */
+        }
+
+        /* Níveis dinâmicos de tamanho de letra (alteram toda a escala REM) */
+        html.font-size-normal {
+            font-size: 18px;
+        }
+        html.font-size-large {
+            font-size: 21px;
+        }
+        html.font-size-xlarge {
+            font-size: 24px;
+        }
+
+        /* Modo de Alto Contraste (Preto / Amarelo e Branco de máxima legibilidade) */
+        html.high-contrast {
+            --bg-primary: #000000;
+            --bg-card: #121212;
+            --bg-header: #000000;
+            --text-primary: #FFFFFF;
+            --text-secondary: #FDE047;    /* Amarelo vivo */
+            --text-on-header: #FDE047;
+            --accent-blue: #FDE047;
+            --accent-blue-hover: #FEF08A;
+            --accent-green: #4ADE80;
+            --accent-green-bg: #052E16;
+            --accent-amber: #FACC15;
+            --accent-red: #F87171;
+            --border-color: #FDE047;
+            --focus-ring: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.65;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            padding-top: 5.5rem; /* Espaço para a barra fixa superior */
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 8.5rem;
+            }
+        }
+
+        /* Estilos de Cartões e Botões com Bordas Bem Definidas */
+        .senior-card {
+            background-color: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .senior-card-interactive:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-blue);
+        }
+
+        .btn-senior {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            font-weight: 700;
+            border-radius: 0.85rem;
+            padding: 0.85rem 1.35rem;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-height: 3.25rem;
+            text-align: center;
+        }
+
+        .btn-senior:focus-visible {
+            outline: 4px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-blue);
+            color: #FFFFFF;
+            border-color: var(--accent-blue);
+        }
+        html.high-contrast .btn-primary {
+            color: #000000;
+        }
+        .btn-primary:hover {
+            filter: brightness(1.1);
+        }
+
+        .btn-success {
+            background-color: var(--accent-green);
+            color: #FFFFFF;
+            border-color: var(--accent-green);
+        }
+        html.high-contrast .btn-success {
+            color: #000000;
+        }
+
+        .btn-outline {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            border-color: var(--border-color);
+        }
+        .btn-outline:hover {
+            border-color: var(--accent-blue);
+        }
+
+        /* Moldura realista de Telemóvel para o Modo Simulador Seguro */
+        .phone-mockup {
+            max-width: 380px;
+            margin: 0 auto;
+            border: 10px solid #1E293B;
+            border-radius: 2.2rem;
+            background-color: #FFFFFF;
+            color: #1A202C;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+            overflow: hidden;
+        }
+        html.high-contrast .phone-mockup {
+            border-color: #FDE047;
+            background-color: #000000;
+            color: #FFFFFF;
+        }
+
+        .phone-notch {
+            height: 24px;
+            background-color: #1E293B;
+            width: 45%;
+            margin: 0 auto;
+            border-bottom-left-radius: 14px;
+            border-bottom-right-radius: 14px;
+        }
+        html.high-contrast .phone-notch {
+            background-color: #FDE047;
+        }
+
+        /* Animação suave de entrada */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-200 selection:text-blue-900">
+
+    <!-- ==========================================================================
+         1. BARRA SUPERIOR FIXA DE ACESSIBILIDADE PARA SENIORES
+         ========================================================================== -->
+    <header id="accessibility-bar" class="fixed top-0 left-0 right-0 z-50 shadow-lg border-b-2" style="background-color: var(--bg-header); color: var(--text-on-header); border-color: var(--border-color);">
+        <div class="max-w-6xl mx-auto px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            
+            <!-- Botão 'Voltar ao Início' sempre visível e grande -->
+            <button onclick="goHome()" id="btn-home" class="btn-senior bg-white text-slate-900 hover:bg-amber-100 border-2 border-white text-base px-4 py-2 shadow-sm" aria-label="Voltar à página inicial">
+                <i class="fa-solid fa-house text-lg"></i>
+                <span>Início</span>
+            </button>
+
+            <!-- Controlos de Acessibilidade -->
+            <div class="flex flex-wrap items-center gap-2">
+                
+                <!-- Controlo de Tamanho de Letra (3 Níveis) -->
+                <div class="flex items-center bg-black/25 rounded-xl p-1 border border-white/30" role="group" aria-label="Tamanho da letra">
+                    <span class="hidden sm:inline text-xs font-bold uppercase tracking-wider px-2">Letra:</span>
+                    <button onclick="setFontSize('normal')" id="font-normal" class="px-3 py-1.5 rounded-lg font-bold text-sm transition bg-white text-slate-900" title="Letra Normal">A</button>
+                    <button onclick="setFontSize('large')" id="font-large" class="px-3 py-1.5 rounded-lg font-bold text-base transition text-white hover:bg-white/20" title="Letra Grande">A+</button>
+                    <button onclick="setFontSize('xlarge')" id="font-xlarge" class="px-3 py-1.5 rounded-lg font-bold text-lg transition text-white hover:bg-white/20" title="Letra Muito Grande">A++</button>
+                </div>
+
+                <!-- Botão de Alto Contraste -->
+                <button onclick="toggleHighContrast()" id="btn-contrast" class="btn-senior bg-amber-400 text-slate-950 hover:bg-amber-300 border-2 border-amber-200 px-3 py-2 text-sm" aria-pressed="false">
+                    <i class="fa-solid fa-circle-half-stroke"></i>
+                    <span class="hidden md:inline">Alto Contraste</span>
+                </button>
+
+                <!-- Botão de Leitura em Voz Alta (Web Speech API pt-PT) -->
+                <button onclick="toggleSpeech()" id="btn-speech" class="btn-senior bg-emerald-600 text-white hover:bg-emerald-500 border-2 border-emerald-300 px-3 py-2 text-sm" aria-label="Ouvir explicação desta página em voz alta">
+                    <i id="speech-icon" class="fa-solid fa-volume-high"></i>
+                    <span id="speech-label">Ouvir</span>
+                </button>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         CONTEÚDO PRINCIPAL DA PLATAFORMA
+         ========================================================================== -->
+    <main id="app-container" class="max-w-5xl mx-auto px-4 py-6 pb-16">
+        <!-- O conteúdo é renderizado dinamicamente pelo JavaScript -->
+    </main>
+
+    <!-- Caixa de Notificação / Feedback Acessível (Substitui alert()) -->
+    <div id="toast-notification" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 z-50 hidden max-w-md w-11/12 senior-card p-4 shadow-2xl border-4 border-emerald-600 bg-white text-slate-900" role="alert">
+        <div class="flex items-center gap-3">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-2xl text-emerald-600"></i>
+            <p id="toast-message" class="font-bold text-base"></p>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         LÓGICA JAVASCRIPT: ESTADO, DADOS DOS MÓDULOS, VOZ E SIMULADORES SEGUROS
+         ========================================================================== -->
+    <script>
+        /* --------------------------------------------------------------------------
+           1. GESTÃO DE ESTADO E ARMAZENAMENTO LOCAL (localStorage)
+           -------------------------------------------------------------------------- */
+        const STORAGE_KEY = 'guia_digital_senior_v1';
+
+        let appState = {
+            currentView: 'home',       // 'home' ou 'module'
+            activeModuleId: null,
+            activeTab: 'learn',        // 'learn' (Aprender Passo-a-Passo) ou 'simulate' (Simulador Seguro)
+            fontSize: 'normal',        // 'normal', 'large', 'xlarge'
+            highContrast: false,
+            completedModules: [],      // IDs dos módulos concluídos
+            simulatorProgress: {}      // Estado interno de cada simulador
+        };
+
+        // Carregar progresso guardado no navegador
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appState.fontSize = parsed.fontSize || 'normal';
+                    appState.highContrast = !!parsed.highContrast;
+                    appState.completedModules = Array.isArray(parsed.completedModules) ? parsed.completedModules : [];
+                }
+            } catch (e) {
+                console.warn('Não foi possível ler o progresso guardado:', e);
+            }
+            applyAccessibilitySettings();
+        }
+
+        // Guardar progresso no navegador
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    fontSize: appState.fontSize,
+                    highContrast: appState.highContrast,
+                    completedModules: appState.completedModules
+                }));
+            } catch (e) {
+                console.warn('Não foi possível guardar o progresso:', e);
+            }
+        }
+
+        /* --------------------------------------------------------------------------
+           2. ACESSIBILIDADE: TAMANHO DE LETRA, ALTO CONTRASTE E VOZ (pt-PT)
+           -------------------------------------------------------------------------- */
+        function setFontSize(size) {
+            appState.fontSize = size;
+            saveState();
+            applyAccessibilitySettings();
+            showToast(`Tamanho da letra alterado para: ${size === 'normal' ? 'Normal' : size === 'large' ? 'Grande' : 'Muito Grande'}`);
+        }
+
+        function toggleHighContrast() {
+            appState.highContrast = !appState.highContrast;
+            saveState();
+            applyAccessibilitySettings();
+            showToast(appState.highContrast ? 'Modo de Alto Contraste ativado.' : 'Modo de cores suaves ativado.');
+        }
+
+        function applyAccessibilitySettings() {
+            const htmlEl = document.documentElement;
+            htmlEl.classList.remove('font-size-normal', 'font-size-large', 'font-size-xlarge');
+            htmlEl.classList.add(`font-size-${appState.fontSize}`);
+
+            // Atualizar botões visuais do tamanho da letra
+            ['normal', 'large', 'xlarge'].forEach(sz => {
+                const btn = document.getElementById(`font-${sz}`);
+                if (btn) {
+                    if (sz === appState.fontSize) {
+                        btn.className = 'px-3 py-1.5 rounded-lg font-bold transition bg-white text-slate-900 shadow';
+                    } else {
+                        btn.className = 'px-3 py-1.5 rounded-lg font-bold transition text-white hover:bg-white/20';
+                    }
+                }
+            });
+
+            // Aplicar Alto Contraste
+            const contrastBtn = document.getElementById('btn-contrast');
+            if (appState.highContrast) {
+                htmlEl.classList.add('high-contrast');
+                if (contrastBtn) contrastBtn.setAttribute('aria-pressed', 'true');
+            } else {
+                htmlEl.classList.remove('high-contrast');
+                if (contrastBtn) contrastBtn.setAttribute('aria-pressed', 'false');
+            }
+        }
+
+        // Síntese de Voz em Português de Portugal (Web Speech API)
+        let isSpeaking = false;
+
+        function stopSpeech() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            isSpeaking = false;
+            updateSpeechButtonUI();
+        }
+
+        function toggleSpeech() {
+            if (!('speechSynthesis' in window)) {
+                showToast('O seu navegador não suporta leitura em voz alta.', 'warning');
+                return;
+            }
+
+            if (isSpeaking) {
+                stopSpeech();
+                return;
+            }
+
+            // Recolher o texto legível do ecrã atual
+            const mainEl = document.getElementById('app-container');
+            const textToRead = mainEl ? mainEl.innerText.replace(/\s+/g, ' ').trim() : '';
+
+            if (!textToRead) return;
+
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(textToRead);
+            utterance.lang = 'pt-PT';
+            utterance.rate = 0.92; // Ritmo ligeiramente mais pausado e claro para seniores
+            utterance.pitch = 1.0;
+
+            // Tentar escolher uma voz portuguesa caso exista
+            const voices = window.speechSynthesis.getVoices();
+            const ptVoice = voices.find(v => v.lang === 'pt-PT') || voices.find(v => v.lang.startsWith('pt'));
+            if (ptVoice) utterance.voice = ptVoice;
+
+            utterance.onstart = () => {
+                isSpeaking = true;
+                updateSpeechButtonUI();
+            };
+            utterance.onend = () => {
+                isSpeaking = false;
+                updateSpeechButtonUI();
+            };
+            utterance.onerror = () => {
+                isSpeaking = false;
+                updateSpeechButtonUI();
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function updateSpeechButtonUI() {
+            const btn = document.getElementById('btn-speech');
+            const icon = document.getElementById('speech-icon');
+            const label = document.getElementById('speech-label');
+            if (!btn || !icon || !label) return;
+
+            if (isSpeaking) {
+                btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+                btn.classList.add('bg-red-600', 'hover:bg-red-500');
+                icon.className = 'fa-solid fa-stop';
+                label.textContent = 'Parar Voz';
+            } else {
+                btn.classList.remove('bg-red-600', 'hover:bg-red-500');
+                btn.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+                icon.className = 'fa-solid fa-volume-high';
+                label.textContent = 'Ouvir';
+            }
+        }
+
+        // Notificação visual suave (sem usar alert)
+        let toastTimeout = null;
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+            if (!toast || !msgEl) return;
+
+            msgEl.textContent = message;
+            if (type === 'warning') {
+                toast.style.borderColor = '#D97706';
+                iconEl.className = 'fa-solid fa-triangle-exclamation text-2xl text-amber-600';
+            } else {
+                toast.style.borderColor = '#059669';
+                iconEl.className = 'fa-solid fa-circle-check text-2xl text-emerald-600';
+            }
+
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        /* --------------------------------------------------------------------------
+           3. CONTEÚDO PEDAGÓGICO DOS 5 MÓDULOS (PORTUGUÊS DE PORTUGAL)
+           -------------------------------------------------------------------------- */
+        const MODULES = [
+            {
+                id: 'sns24',
+                number: 1,
+                title: 'Saúde Digital (SNS 24)',
+                subtitle: 'Marcar consultas, renovar receitas médicas e ver resultados de exames sem sair de casa.',
+                icon: 'fa-heart-pulse',
+                colorClass: 'text-rose-700 bg-rose-100 border-rose-300',
+                simTitle: 'Simulador: Marcar Consulta no Centro de Saúde (SNS 24)',
+                simDescription: 'Treine aqui a marcação de uma consulta com o seu Médico de Família. Não se preocupe: é apenas uma simulação de treino!',
+                steps: [
+                    {
+                        title: '1. Entrar na aplicação ou site SNS 24',
+                        text: 'No seu telemóvel ou computador, procure o símbolo azul e verde do SNS 24. Para entrar na sua área pessoal, basta escrever o seu Número de Utente (um número com 9 algarismos que está no seu Cartão de Cidadão) e a sua data de nascimento.',
+                        tip: 'Pode pedir ao seu filho ou neto para deixar a aplicação SNS 24 instalada no ecrã principal do seu telemóvel.'
+                    },
+                    {
+                        title: '2. Pedir Receitas Médicas (Medicação Habitual)',
+                        text: 'Se toma medicamentos todos os meses, já não precisa de ir ao Centro de Saúde só para pedir a receita. Escolha a opção "Receitas" e clique em "Renovar Medicação". O médico envia os códigos diretamente por mensagem (SMS) para o seu telemóvel.',
+                        tip: 'Na farmácia, basta mostrar a mensagem (SMS) que recebeu no telemóvel.'
+                    },
+                    {
+                        title: '3. Marcar uma Consulta no Centro de Saúde',
+                        text: 'Escolha a opção "Consultas" e depois "Marcar Consulta". Selecione o motivo (por exemplo: Consulta de Rotina), escolha o dia e a hora que lhe derem mais jeito e confirme.',
+                        tip: 'Se surgir algum imprevisto, também pode desmarcar a consulta no mesmo sítio.'
+                    },
+                    {
+                        title: '4. Ver Resultados de Exames e Análises',
+                        text: 'Na secção "Exames", ficam guardadas as suas análises ao sangue, radiografias e ecografias. Pode vê-las ou mostrá-las ao médico sem precisar de carregar papéis.',
+                        tip: 'Nunca partilhe fotografias dos seus exames nas redes sociais.'
+                    }
+                ]
+            },
+            {
+                id: 'mbway',
+                number: 2,
+                title: 'Pagamentos e Banco (MB WAY)',
+                subtitle: 'Enviar dinheiro aos netos, pagar compras com segurança e ver o saldo sem medo.',
+                icon: 'fa-euro-sign',
+                colorClass: 'text-emerald-700 bg-emerald-100 border-emerald-300',
+                simTitle: 'Simulador: Enviar 10€ fictícios no MB WAY',
+                simDescription: 'Experimente enviar 10€ de brincadeira para a sua neta Mariana. Nenhum dinheiro real será usado!',
+                steps: [
+                    {
+                        title: '1. O que é o MB WAY e para que serve?',
+                        text: 'O MB WAY é uma aplicação segura ligada ao seu cartão Multibanco. Permite enviar dinheiro a familiares usando apenas o número de telemóvel deles, ou pagar no supermercado sem precisar de tirar a carteira.',
+                        tip: 'Para aderir pela primeira vez, faça-o sempre numa caixa Multibanco oficial.'
+                    },
+                    {
+                        title: '2. Como enviar dinheiro a um familiar',
+                        text: 'Abra a aplicação MB WAY, escreva o seu código secreto de 6 números (PIN). Carregue no botão "Enviar Dinheiro", escolha o nome do familiar na sua lista de contactos, escreva o valor (ex: 10€) e confirme.',
+                        tip: 'Antes de carregar em "Enviar", confirme sempre se o nome da pessoa que aparece no ecrã está correto.'
+                    },
+                    {
+                        title: '3. Como consultar o saldo do banco sem medo',
+                        text: 'Na aplicação do seu banco (como a Caixa, Millennium, Santander ou Novo Banco), pode ver quanto dinheiro tem na conta e os últimos pagamentos feitos. Ver o saldo nunca gasta dinheiro nem altera nada na sua conta.',
+                        tip: 'Nunca dê o seu código PIN do MB WAY a ninguém, nem mesmo por telefone.'
+                    }
+                ]
+            },
+            {
+                id: 'gov',
+                number: 3,
+                title: 'Estado e Documentos (Gov.pt)',
+                subtitle: 'Usar a Chave Móvel Digital e aceder às Finanças ou Segurança Social Direta.',
+                icon: 'fa-landmark',
+                colorClass: 'text-blue-700 bg-blue-100 border-blue-300',
+                simTitle: 'Simulador: Entrar com a Chave Móvel Digital',
+                simDescription: 'Pratique como funciona a entrada segura num portal do Estado usando o seu telemóvel e o código SMS.',
+                steps: [
+                    {
+                        title: '1. O que é a Chave Móvel Digital?',
+                        text: 'A Chave Móvel Digital funciona como uma "chave mestra" segura para entrar nos sites do Estado (Finanças, Segurança Social, SNS 24) sem ter de decorar dezenas de senhas diferentes.',
+                        tip: 'Pode ativar a Chave Móvel Digital gratuitamente numa Loja de Cidadão ou Espaço Cidadão.'
+                    },
+                    {
+                        title: '2. Como funciona na prática?',
+                        text: 'Quando quiser entrar na Segurança Social Direta (por exemplo, para ver o recibo da sua reforma), escolhe "Entrar com Chave Móvel Digital". Escreve o seu número de telemóvel e um código PIN de 4 algarismos que escolheu.',
+                        tip: 'A seguir, recebe uma mensagem (SMS) no telemóvel com 6 números temporários para confirmar que é mesmo você.'
+                    },
+                    {
+                        title: '3. O que pode fazer no Portal Gov.pt e Segurança Social',
+                        text: 'Pode consultar o valor da sua pensão/reforma, pedir o Cartão Europeu de Seguro de Doença antes de viajar ou pedir uma certidão sem enfrentar filas de espera.',
+                        tip: 'Quando terminar de ver os seus documentos, carregue sempre em "Sair" no topo da página.'
+                    }
+                ]
+            },
+            {
+                id: 'whatsapp',
+                number: 4,
+                title: 'Comunicação com a Família',
+                subtitle: 'Fazer videochamadas no WhatsApp, enviar fotografias e mensagens de voz.',
+                icon: 'fa-video',
+                colorClass: 'text-teal-700 bg-teal-100 border-teal-300',
+                simTitle: 'Simulador: Conversar e Fazer Videochamada no WhatsApp',
+                simDescription: 'Treine o envio de uma mensagem de voz e inicie uma videochamada simulada com o seu filho João.',
+                steps: [
+                    {
+                        title: '1. O que é o WhatsApp?',
+                        text: 'O WhatsApp é uma aplicação gratuita (com o símbolo de um telefone verde) que permite falar com a família por mensagem, chamada de voz ou videochamada, usando a internet de casa (Wi-Fi) sem gastar o saldo do telemóvel.',
+                        tip: 'Verifique se o símbolo do Wi-Fi está ligado antes de fazer chamadas longas.'
+                    },
+                    {
+                        title: '2. Como fazer uma Videochamada (ver a pessoa no ecrã)',
+                        text: 'Abra a conversa com o seu familiar. No canto superior direito do ecrã, vai ver o desenho de uma câmara de filmar. Basta tocar nesse desenho e aguardar que a pessoa atenda!',
+                        tip: 'Segure o telemóvel à altura do rosto para que a sua família o veja bem.'
+                    },
+                    {
+                        title: '3. Enviar Mensagens de Voz (sem precisar de escrever)',
+                        text: 'Se não lhe apetecer escrever letras pequenas, procure o desenho de um microfone verde no canto inferior direito. Mantenha o dedo pressionado no microfone enquanto fala e solte quando terminar.',
+                        tip: 'Também pode tocar no desenho da câmara fotográfica para tirar uma foto às suas flores ou ao animal de estimação e enviar.'
+                    }
+                ]
+            },
+            {
+                id: 'seguranca',
+                number: 5,
+                title: 'Segurança e Prevenção de Burlas',
+                subtitle: 'Identificar SMS falsos ("Olá Pai / Olá Mãe"), falsos bancos e proteger os seus dados.',
+                icon: 'fa-shield-halved',
+                colorClass: 'text-amber-800 bg-amber-100 border-amber-300',
+                simTitle: 'Jogo Prático: Verdadeiro ou Burla?',
+                simDescription: 'Analise 4 mensagens reais que costumam chegar aos telemóveis em Portugal e decida se são seguras ou tentativas de burla.',
+                steps: [
+                    {
+                        title: '1. O golpe do "Olá Pai / Olá Mãe"',
+                        text: 'Se receber uma mensagem de um número desconhecido a dizer "Olá Pai, o meu telemóvel avariou, este é o meu número novo, podes fazer-me uma transferência urgente?", PARE! É uma burla muito comum.',
+                        tip: 'Regra de ouro: Ligue sempre para o número antigo do seu filho ou filha para confirmar antes de enviar qualquer dinheiro.'
+                    },
+                    {
+                        title: '2. Falsas mensagens de Bancos, CTT ou Via Verde',
+                        text: 'Os burlões enviam mensagens (SMS) com ligações (links azuis) a dizer "A sua conta foi bloqueada" ou "Tem uma encomenda retida nos CTT, pague 2€". Nunca carregue nessas ligações!',
+                        tip: 'Os bancos verdadeiros NUNCA pedem códigos nem senhas por SMS ou telefonema.'
+                    },
+                    {
+                        title: '3. Criar palavras-passe seguras e fáceis de lembrar',
+                        text: 'Não use datas de nascimento nem "123456". Junte duas palavras que goste com um número especial, por exemplo: "Lisboa*Girassol25". Aponte as suas senhas num caderno guardado numa gaveta em casa, nunca na carteira.',
+                        tip: 'Na dúvida, peça ajuda a alguém da sua inteira confiança. Não há pressa!'
+                    }
+                ]
+            }
+        ];
+
+        /* --------------------------------------------------------------------------
+           4. NAVEGAÇÃO ENTRE PÁGINAS
+           -------------------------------------------------------------------------- */
+        function goHome() {
+            stopSpeech();
+            appState.currentView = 'home';
+            appState.activeModuleId = null;
+            renderApp();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openModule(moduleId, initialTab = 'learn') {
+            stopSpeech();
+            appState.currentView = 'module';
+            appState.activeModuleId = moduleId;
+            appState.activeTab = initialTab;
+            resetSimulatorState(moduleId);
+            renderApp();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchModuleTab(tabName) {
+            stopSpeech();
+            appState.activeTab = tabName;
+            if (tabName === 'simulate') {
+                resetSimulatorState(appState.activeModuleId);
+            }
+            renderApp();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function markModuleCompleted(moduleId) {
+            if (!appState.completedModules.includes(moduleId)) {
+                appState.completedModules.push(moduleId);
+                saveState();
+            }
+            showToast('Parabéns! Concluiu este módulo com sucesso!');
+            renderApp();
+        }
+
+        /* --------------------------------------------------------------------------
+           5. RENDERIZAÇÃO DA PÁGINA INICIAL
+           -------------------------------------------------------------------------- */
+        function renderHome() {
+            const totalModules = MODULES.length;
+            const completedCount = appState.completedModules.length;
+            const progressPercent = Math.round((completedCount / totalModules) * 100);
+
+            return `
+                <div class="fade-in space-y-8">
+                    <!-- Cartão de Boas-Vindas e Progresso Geral -->
+                    <section class="senior-card p-6 md:p-8">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                            <div class="space-y-3 max-w-2xl">
+                                <span class="inline-block px-3.5 py-1 rounded-full text-sm font-bold bg-blue-100 text-blue-900 border border-blue-300">
+                                    <i class="fa-solid fa-hand-sparkles mr-1"></i> Bem-vindo ao seu Guia Digital
+                                </span>
+                                <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight leading-tight">
+                                    Aprenda a usar o telemóvel e a internet com calma e segurança.
+                                </h1>
+                                <p class="text-base md:text-lg" style="color: var(--text-secondary);">
+                                    Escolha um dos temas abaixo. Cada lição tem explicações simples e um <strong>Simulador Seguro</strong> onde pode treinar sem medo de estragar nada.
+                                </p>
+                            </div>
+
+                            <!-- Indicador de Progresso Guardado -->
+                            <div class="senior-card p-5 min-w-[240px] text-center bg-slate-50/70">
+                                <p class="text-sm font-bold uppercase tracking-wider mb-1" style="color: var(--text-secondary);">O Seu Progresso</p>
+                                <p class="text-3xl font-extrabold" style="color: var(--accent-green);">
+                                    ${completedCount} de ${totalModules}
+                                </p>
+                                <p class="text-sm font-semibold mb-3">módulos concluídos</p>
+                                <div class="w-full h-4 bg-slate-200 rounded-full overflow-hidden border border-slate-300" role="progressbar" aria-valuenow="${progressPercent}" aria-valuemin="0" aria-valuemax="100">
+                                    <div class="h-full transition-all duration-500" style="width: ${progressPercent}%; background-color: var(--accent-green);"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dica Rápida de Acessibilidade -->
+                        <div class="mt-6 pt-5 border-t flex flex-wrap items-center justify-between gap-3 text-sm" style="border-color: var(--border-color); color: var(--text-secondary);">
+                            <p><i class="fa-solid fa-circle-info mr-1.5 text-blue-600"></i> <strong>Dica:</strong> Se preferir ouvir em vez de ler, carregue no botão verde <strong>"Ouvir"</strong> no topo do ecrã.</p>
+                            ${completedCount > 0 ? `<button onclick="resetAllProgress()" class="underline font-semibold hover:text-red-700">Reiniciar progresso</button>` : ''}
+                        </div>
+                    </section>
+
+                    <!-- Grelha de Módulos de Aprendizagem -->
+                    <section aria-label="Módulos de aprendizagem">
+                        <h2 class="text-xl md:text-2xl font-extrabold mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-book-open text-blue-700"></i>
+                            <span>Escolha o que quer aprender hoje:</span>
+                        </h2>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            ${MODULES.map(mod => {
+                                const isDone = appState.completedModules.includes(mod.id);
+                                return `
+                                    <article class="senior-card senior-card-interactive p-6 flex flex-col justify-between gap-5">
+                                        <div>
+                                            <div class="flex items-start justify-between gap-3 mb-4">
+                                                <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl border-2 ${mod.colorClass}">
+                                                    <i class="fa-solid ${mod.icon}"></i>
+                                                </div>
+                                                ${isDone ? `
+                                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold bg-emerald-100 text-emerald-900 border border-emerald-400">
+                                                        <i class="fa-solid fa-circle-check"></i> Concluído
+                                                    </span>
+                                                ` : `
+                                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-slate-100 text-slate-700 border border-slate-300">
+                                                        Módulo ${mod.number}
+                                                    </span>
+                                                `}
+                                            </div>
+
+                                            <h3 class="text-xl md:text-2xl font-extrabold mb-2">${mod.title}</h3>
+                                            <p class="text-base" style="color: var(--text-secondary);">${mod.subtitle}</p>
+                                        </div>
+
+                                        <div class="pt-3 border-t flex flex-col sm:flex-row gap-3" style="border-color: var(--border-color);">
+                                            <button onclick="openModule('${mod.id}', 'learn')" class="btn-senior btn-primary flex-1 text-base">
+                                                <i class="fa-solid fa-graduation-cap"></i>
+                                                <span>Aprender Passo-a-Passo</span>
+                                            </button>
+                                            <button onclick="openModule('${mod.id}', 'simulate')" class="btn-senior btn-outline text-base" title="Ir direto para a prática interativa">
+                                                <i class="fa-solid fa-mobile-screen-button"></i>
+                                                <span>Praticar</span>
+                                            </button>
+                                        </div>
+                                    </article>
+                                `;
+                            }).join('')}
+                        </div>
+                    </section>
+                </div>
+            `;
+        }
+
+        function resetAllProgress() {
+            appState.completedModules = [];
+            saveState();
+            renderApp();
+            showToast('O progresso foi reiniciado.', 'warning');
+        }
+
+        /* --------------------------------------------------------------------------
+           6. RENDERIZAÇÃO DE UM MÓDULO (PASSO-A-PASSO + SIMULADOR SEGURO)
+           -------------------------------------------------------------------------- */
+        function renderModule() {
+            const mod = MODULES.find(m => m.id === appState.activeModuleId);
+            if (!mod) return renderHome();
+
+            const isDone = appState.completedModules.includes(mod.id);
+
+            return `
+                <div class="fade-in space-y-6">
+                    <!-- Cabeçalho do Módulo -->
+                    <div class="senior-card p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                            <button onclick="goHome()" class="btn-senior btn-outline text-base py-2 px-4">
+                                <i class="fa-solid fa-arrow-left"></i>
+                                <span>Voltar aos Módulos</span>
+                            </button>
+
+                            ${isDone ? `
+                                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl font-bold bg-emerald-100 text-emerald-900 border-2 border-emerald-400">
+                                    <i class="fa-solid fa-award text-xl"></i> Módulo Concluído!
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 shrink-0 rounded-2xl flex items-center justify-center text-3xl border-2 ${mod.colorClass}">
+                                <i class="fa-solid ${mod.icon}"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold uppercase tracking-wider" style="color: var(--text-secondary);">Módulo ${mod.number} de 5</p>
+                                <h1 class="text-2xl md:text-3xl font-extrabold">${mod.title}</h1>
+                            </div>
+                        </div>
+
+                        <!-- Separadores Grandes: 1. Explicação Simples | 2. Simulador Seguro -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6 pt-5 border-t" style="border-color: var(--border-color);" role="tablist">
+                            <button role="tab" aria-selected="${appState.activeTab === 'learn'}" onclick="switchModuleTab('learn')" class="btn-senior text-base ${appState.activeTab === 'learn' ? 'btn-primary shadow-md' : 'btn-outline'}">
+                                <i class="fa-solid fa-book-open"></i>
+                                <span>1. Explicação Passo-a-Passo</span>
+                            </button>
+                            <button role="tab" aria-selected="${appState.activeTab === 'simulate'}" onclick="switchModuleTab('simulate')" class="btn-senior text-base ${appState.activeTab === 'simulate' ? 'btn-success shadow-md' : 'btn-outline'}">
+                                <i class="fa-solid fa-hand-pointer"></i>
+                                <span>2. Modo Simulador Seguro</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Conteúdo do Separador Selecionado -->
+                    ${appState.activeTab === 'learn' ? renderLearnTab(mod) : renderSimulatorTab(mod)}
+                </div>
+            `;
+        }
+
+        function renderLearnTab(mod) {
+            return `
+                <div class="space-y-5">
+                    ${mod.steps.map(step => `
+                        <section class="senior-card p-6 md:p-7 space-y-3">
+                            <h2 class="text-xl md:text-2xl font-extrabold" style="color: var(--accent-blue);">${step.title}</h2>
+                            <p class="text-base md:text-lg leading-relaxed">${step.text}</p>
+                            <div class="p-4 rounded-xl border-l-4 bg-amber-50/90 border-amber-500 text-slate-900 mt-3">
+                                <p class="text-sm md:text-base font-semibold">
+                                    <i class="fa-solid fa-lightbulb text-amber-600 mr-1.5"></i>
+                                    <strong>Conselho Amigo:</strong> ${step.tip}
+                                </p>
+                            </div>
+                        </section>
+                    `).join('')}
+
+                    <!-- Chamada para praticar no Simulador Seguro -->
+                    <div class="senior-card p-6 md:p-8 text-center space-y-4 border-2 border-emerald-500">
+                        <h3 class="text-xl md:text-2xl font-extrabold">Pronto para experimentar sem medo?</h3>
+                        <p class="text-base max-w-xl mx-auto" style="color: var(--text-secondary);">
+                            Agora que já leu os passos, experimente o nosso <strong>Simulador Seguro</strong>. É como um jogo de treino onde nada de mal pode acontecer!
+                        </p>
+                        <button onclick="switchModuleTab('simulate')" class="btn-senior btn-success text-lg px-8 py-4 shadow-lg">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Experimentar no Simulador Seguro</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* --------------------------------------------------------------------------
+           7. MODO 'SIMULADOR SEGURO' (PRÁTICA INTERATIVA PARA CADA MÓDULO)
+           -------------------------------------------------------------------------- */
+        function resetSimulatorState(moduleId) {
+            appState.simulatorProgress = {
+                step: 1,
+                selectedDate: '',
+                selectedTime: '',
+                mbwayPin: '',
+                mbwayContact: '',
+                mbwayAmount: '10',
+                govPhone: '',
+                govSms: '',
+                whatsappVoiceSent: false,
+                whatsappVideoActive: false,
+                quizIndex: 0,
+                quizScore: 0,
+                quizAnswered: false,
+                quizLastCorrect: false
+            };
+        }
+
+        function renderSimulatorTab(mod) {
+            let simulatorHTML = '';
+
+            switch (mod.id) {
+                case 'sns24':
+                    simulatorHTML = renderSimSNS24();
+                    break;
+                case 'mbway':
+                    simulatorHTML = renderSimMBWay();
+                    break;
+                case 'gov':
+                    simulatorHTML = renderSimGov();
+                    break;
+                case 'whatsapp':
+                    simulatorHTML = renderSimWhatsApp();
+                    break;
+                case 'seguranca':
+                    simulatorHTML = renderSimScamQuiz();
+                    break;
+            }
+
+            return `
+                <section class="senior-card p-5 md:p-8 space-y-6">
+                    <!-- Banner de Tranquilidade -->
+                    <div class="p-4 rounded-xl border-2 flex items-center gap-3" style="background-color: var(--accent-green-bg); border-color: var(--accent-green);">
+                        <i class="fa-solid fa-shield-heart text-2xl shrink-0" style="color: var(--accent-green);"></i>
+                        <div>
+                            <h2 class="font-extrabold text-lg">${mod.simTitle}</h2>
+                            <p class="text-sm md:text-base">${mod.simDescription}</p>
+                        </div>
+                    </div>
+
+                    <!-- Área Interativa do Simulador -->
+                    <div>
+                        ${simulatorHTML}
+                    </div>
+                </section>
+            `;
+        }
+
+        /* --- SIMULADOR 1: SNS 24 (MARCAR CONSULTA) --- */
+        function renderSimSNS24() {
+            const s = appState.simulatorProgress;
+
+            if (s.step === 1) {
+                return `
+                    <div class="phone-mockup">
+                        <div class="phone-notch"></div>
+                        <div class="p-5 space-y-4">
+                            <div class="bg-blue-800 text-white p-4 rounded-xl text-center">
+                                <i class="fa-solid fa-hospital-user text-3xl mb-1"></i>
+                                <h3 class="font-extrabold text-lg">Portal SNS 24 (Treino)</h3>
+                                <p class="text-xs opacity-90">Serviço Nacional de Saúde</p>
+                            </div>
+
+                            <div class="bg-blue-50 text-blue-950 p-3 rounded-lg border border-blue-200 text-sm">
+                                <strong>Tarefa 1:</strong> Carregue no botão azul <strong>"Marcar Consulta"</strong> para pedir uma consulta com o Médico de Família.
+                            </div>
+
+                            <div class="space-y-3 pt-2">
+                                <button onclick="simSNS24Next(2)" class="w-full btn-senior bg-blue-700 text-white hover:bg-blue-800 justify-start px-4">
+                                    <i class="fa-solid fa-calendar-check text-xl"></i>
+                                    <span>Marcar Consulta</span>
+                                </button>
+                                <button onclick="showToast('Nesta tarefa vamos treinar a marcação de consulta. Carregue em Marcar Consulta!', 'warning')" class="w-full btn-senior bg-slate-100 text-slate-800 border-slate-300 justify-start px-4">
+                                    <i class="fa-solid fa-pills text-xl text-emerald-700"></i>
+                                    <span>Ver Receitas</span>
+                                </button>
+                                <button onclick="showToast('Nesta tarefa vamos treinar a marcação de consulta. Carregue em Marcar Consulta!', 'warning')" class="w-full btn-senior bg-slate-100 text-slate-800 border-slate-300 justify-start px-4">
+                                    <i class="fa-solid fa-file-medical text-xl text-rose-700"></i>
+                                    <span>Resultados de Exames</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (s.step === 2) {
+                return `
+                    <div class="phone-mockup">
+                        <div class="phone-notch"></div>
+                        <div class="p-5 space-y-4">
+                            <div class="bg-blue-800 text-white p-3 rounded-xl text-center">
+                                <h3 class="font-extrabold text-base">Escolher Dia e Hora</h3>
+                            </div>
+
+                            <div class="bg-blue-50 text-blue-950 p-3 rounded-lg border border-blue-200 text-sm">
+                                <strong>Tarefa 2:</strong> Escolha o dia e a hora que prefere e carregue em <strong>"Confirmar Consulta"</strong>.
+                            </div>
+
+                            <div class="space-y-3">
+                                <label class="block font-bold text-sm text-slate-800">1. Escolha o dia:</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="simSNS24Select('date', 'Quinta-feira, 17 Dez')" class="p-3 rounded-xl border-2 font-bold text-sm ${s.selectedDate === 'Quinta-feira, 17 Dez' ? 'bg-blue-700 text-white border-blue-900' : 'bg-slate-50 text-slate-900 border-slate-300'}">Quinta, 17 Dez</button>
+                                    <button onclick="simSNS24Select('date', 'Sexta-feira, 18 Dez')" class="p-3 rounded-xl border-2 font-bold text-sm ${s.selectedDate === 'Sexta-feira, 18 Dez' ? 'bg-blue-700 text-white border-blue-900' : 'bg-slate-50 text-slate-900 border-slate-300'}">Sexta, 18 Dez</button>
+                                </div>
+
+                                <label class="block font-bold text-sm text-slate-800 pt-2">2. Escolha a hora:</label>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <button onclick="simSNS24Select('time', '10:30 da manhã')" class="p-3 rounded-xl border-2 font-bold text-sm ${s.selectedTime === '10:30 da manhã' ? 'bg-blue-700 text-white border-blue-900' : 'bg-slate-50 text-slate-900 border-slate-300'}">10:30 Manhã</button>
+                                    <button onclick="simSNS24Select('time', '15:00 da tarde')" class="p-3 rounded-xl border-2 font-bold text-sm ${s.selectedTime === '15:00 da tarde' ? 'bg-blue-700 text-white border-blue-900' : 'bg-slate-50 text-slate-900 border-slate-300'}">15:00 Tarde</button>
+                                </div>
+
+                                <button onclick="simSNS24Confirm()" class="w-full btn-senior bg-emerald-600 text-white hover:bg-emerald-700 mt-3">
+                                    <i class="fa-solid fa-check"></i>
+                                    <span>Confirmar Consulta</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return renderSimulatorSuccess(
+                'sns24',
+                `Muito bem! Marcou com sucesso uma consulta de treino para ${s.selectedDate} às ${s.selectedTime}.`,
+                'Viu como é simples? No SNS 24 verdadeiro os passos são exatamente iguais a estes.'
+            );
+        }
+
+        function simSNS24Next(step) {
+            appState.simulatorProgress.step = step;
+            renderApp();
+        }
+        function simSNS24Select(field, val) {
+            if (field === 'date') appState.simulatorProgress.selectedDate = val;
+            if (field === 'time') appState.simulatorProgress.selectedTime = val;
+            renderApp();
+        }
+        function simSNS24Confirm() {
+            const s = appState.simulatorProgress;
+            if (!s.selectedDate || !s.selectedTime) {
+                showToast('Por favor, toque num dia e numa hora antes de confirmar.', 'warning');
+                return;
+            }
+            s.step = 3;
+            renderApp();
+        }
+
+        /* --- SIMULADOR 2: MB WAY (ENVIAR 10€ FICTÍCIOS) --- */
+        function renderSimMBWay() {
+            const s = appState.simulatorProgress;
+
+            if (s.step === 1) {
+                return `
+                    <div class="phone-mockup">
+                        <div class="phone-notch"></div>
+                        <div class="p-5 space-y-4">
+                            <div class="bg-red-700 text-white p-4 rounded-xl text-center">
+                                <h3 class="font-extrabold text-lg">MB WAY (Simulação)</h3>
+                                <p class="text-xs opacity-90">Saldo de Treino: 150,00 €</p>
+                            </div>
+
+                            <div class="bg-amber-50 text-amber-950 p-3 rounded-lg border border-amber-300 text-sm">
+                                <strong>Passo 1:</strong> Carregue no botão <strong>"Enviar Dinheiro"</strong> para oferecer 10€ fictícios à sua neta Mariana.
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 pt-2">
+                                <button onclick="simMBWayStep(2)" class="btn-senior bg-red-600 text-white hover:bg-red-700 flex-col py-4 text-sm">
+                                    <i class="fa-solid fa-paper-plane text-2xl"></i>
+                                    <span>Enviar Dinheiro</span>
+                                </button>
+                                <button onclick="showToast('Para este treino, toque em Enviar Dinheiro.', 'warning')" class="btn-senior bg-slate-100 text-slate-800 border-slate-300 flex-col py-4 text-sm">
+                                    <i class="fa-solid fa-qrcode text-2xl text-slate-700"></i>
+                                    <span>Pagar Loja</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (s.step === 2) {
+                return `
+                    <div class="phone-mockup">
+                        <div class="phone-notch"></div>
+                        <div class="p-5 space-y-4">
+                            <div class="bg-red-700 text-white p-3 rounded-xl text-center">
+                                <h3 class="font-extrabold text-base">Escolher Familiar e Valor</h3>
+                            </div>
+
+                            <div class="space-y-3">
+                                <label class="block font-bold text-sm text-slate-800">1. Para quem quer enviar?</label>
+                                <button onclick="simMBWaySelectContact('Neta Mariana (912 345 678)')" class="w-full p-3 rounded-xl border-2 text-left flex items-center gap-3 ${s.mbwayContact ? 'bg-emerald-50 border-emerald-600 text-emerald-950' : 'bg-slate-50 border-slate-300 text-slate-900'}">
+                                    <div class="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center font-bold">M</div>
+                                    <div>
+                                        <p class="font-bold text-sm">Neta Mariana</p>
+                                        <p class="text-xs text-slate-600">912 345 678</p>
+                                    </div>
+                                    ${s.mbwayContact ? '<i class="fa-solid fa-circle-check text-emerald-600 ml-auto text-xl"></i>' : ''}
+                                </button>
+
+                                <label class="block font-bold text-sm text-slate-800 pt-1">2. Valor a enviar (Fictício):</label>
+                                <div class="p-3 rounded-xl bg-slate-100 border-2 border-slate-300 text-center font-extrabold text-2xl text-slate-900">
+                                    10,00 €
+                                </div>
+
+                                <button onclick="simMBWayConfirm()" class="w-full btn-senior bg-emerald-600 text-white hover:bg-emerald-700 mt-2">
+                                    <i class="fa-solid fa-check-double"></i>
+                                    <span>Confirmar Envio de 10€</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return renderSimulatorSuccess(
+                'mbway',
+                'Excelente! Enviou 10,00 € fictícios para a Neta Mariana com toda a segurança.',
+                'Lembre-se: confirme sempre o nome da pessoa antes de carregar em Confirmar.'
+            );
+        }
+
+        function simMBWayStep(step) {
+            appState.simulatorProgress.step = step;
+            renderApp();
+        }
+        function simMBWaySelectContact(name) {
+            appState.simulatorProgress.mbwayContact = name;
+            renderApp();
+        }
+        function simMBWayConfirm() {
+            if (!appState.simulatorProgress.mbwayContact) {
+                showToast('Toque primeiro no nome "Neta Mariana" para escolher o destinatário.', 'warning');
+                return;
+            }
+            appState.simulatorProgress.step = 3;
+            renderApp();
+        }
+
+        /* --- SIMULADOR 3: CHAVE MÓVEL DIGITAL (GOV.PT) --- */
+        function renderSimGov() {
+            const s = appState.simulatorProgress;
+
+            if (s.step === 1) {
+                return `
+                    <div class="phone-mockup">
+                        <div class="phone-notch"></div>
+                        <div class="p-5 space-y-4">
+                            <div class="bg-blue-900 text-white p-4 rounded-xl text-center">
+                                <i class="fa-solid fa-key text-2xl text-amber-300 mb-1"></i>
+                                <h3 class="font-extrabold text-base">Autenticação.Gov (Treino)</h3>
+                                <p class="text-xs opacity-90">Segurança Social Direta</p>
+                            </div>
+
+                            <div class="bg-blue-50 text-blue-950 p-3 rounded-lg border border-blue-200 text-sm">
+                                <strong>Passo 1:</strong> Carregue no botão azul <strong>"Entrar com Chave Móvel Digital"</strong>.
+                            </div>
+
+                            <button onclick="simGovStep(2)" class="w-full btn-senior bg-blue-700 text-white hover:bg-blue-800">
+                                <i class="fa-solid fa-mobile-screen"></i>
+                                <span>Entrar com Chave Móvel Digital</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (s.step === 2) {
+                return `
+                    <div class="phone-mockup">
+                        <div class="phone-notch"></div>
+                        <div class="p-5 space-y-4">
+                            <div class="bg-blue-900 text-white p-3 rounded-xl text-center">
+                                <h3 class="font-extrabold text-base">Confirmar Código SMS</h3>
+                            </div>
+
+                            <div class="bg-emerald-50 text-emerald-950 p-3 rounded-lg border border-emerald-400 text-sm">
+                                <i class="fa-solid fa-comment-sms text-emerald-700 mr-1"></i>
+                                <strong>Mensagem recebida no telemóvel:</strong><br>
+                                "O seu código temporário Gov.pt é: <strong class="text-lg">482910</strong>"
+                            </div>
+
+                            <p class="text-sm font-bold text-slate-800">Toque no botão abaixo para preencher o código de segurança:</p>
+
+                            <button onclick="simGovStep(3)" class="w-full btn-senior bg-emerald-600 text-white hover:bg-emerald-700">
+                                <i class="fa-solid fa-shield-check"></i>
+                                <span>Introduzir Código 482910 e Entrar</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return renderSimulatorSuccess(
+                'gov',
+                'Parabéns! Entrou na Segurança Social Direta usando a Chave Móvel Digital.',
+                'Como viu, o código por SMS garante que só você consegue abrir os seus documentos pessoais.'
+            );
+        }
+
+        function simGovStep(step) {
+            appState.simulatorProgress.step = step;
+            renderApp();
+        }
+
+        /* --- SIMULADOR 4: WHATSAPP (MENSAGEM DE VOZ E VIDEOCHAMADA) --- */
+        function renderSimWhatsApp() {
+            const s = appState.simulatorProgress;
+
+            if (s.whatsappVideoActive) {
+                return `
+                    <div class="phone-mockup">
+                        <div class="phone-notch"></div>
+                        <div class="p-5 bg-slate-900 text-white text-center space-y-5">
+                            <div class="pt-4">
+                                <span class="px-3 py-1 rounded-full bg-emerald-600 text-xs font-bold uppercase">Videochamada Ligada</span>
+                                <h3 class="text-xl font-extrabold mt-3">Filho João</h3>
+                                <p class="text-sm text-slate-300">00:12 — Imagem e som excelentes!</p>
+                            </div>
+
+                            <div class="w-32 h-32 mx-auto rounded-full bg-teal-700 border-4 border-emerald-400 flex items-center justify-center text-5xl">
+                                <i class="fa-solid fa-face-smile-beam"></i>
+                            </div>
+
+                            <p class="text-sm text-slate-200">"Olá Pai / Olá Mãe! Que bom vê-lo aí no ecrã!"</p>
+
+                            <button onclick="simWhatsAppFinish()" class="w-full btn-senior bg-red-600 text-white hover:bg-red-700">
+                                <i class="fa-solid fa-phone-slash"></i>
+                                <span>Desligar Chamada e Concluir</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (s.step === 2) {
+                return renderSimulatorSuccess(
+                    'whatsapp',
+                    'Fantástico! Enviou uma mensagem de voz e fez uma videochamada com o seu Filho João.',
+                    'Agora já sabe matar saudades da família vendo-os ao vivo no ecrã do telemóvel!'
+                );
+            }
+
+            return `
+                <div class="phone-mockup">
+                    <div class="phone-notch"></div>
+                    <div class="flex flex-col">
+                        <!-- Barra superior da conversa WhatsApp -->
+                        <div class="bg-teal-800 text-white p-3.5 flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-10 h-10 rounded-full bg-teal-600 flex items-center justify-center font-bold">J</div>
+                                <div>
+                                    <p class="font-bold text-sm">Filho João</p>
+                                    <p class="text-xs text-teal-200">Online agora</p>
+                                </div>
+                            </div>
+                            <button onclick="simWhatsAppStartVideo()" class="px-3 py-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 animate-pulse" title="Iniciar Videochamada">
+                                <i class="fa-solid fa-video text-base"></i>
+                                <span>Vídeo</span>
+                            </button>
+                        </div>
+
+                        <!-- Mensagens -->
+                        <div class="p-4 bg-stone-100 space-y-3 text-sm">
+                            <div class="bg-white p-3 rounded-xl shadow-sm text-slate-900 max-w-[85%]">
+                                Olá! Tudo bem por aí? Quando puder, mande uma mensagem de voz ou carregue no botão verde <strong>"Vídeo"</strong> lá em cima para nos vermos!
+                            </div>
+
+                            ${s.whatsappVoiceSent ? `
+                                <div class="bg-emerald-100 p-3 rounded-xl shadow-sm text-emerald-950 max-w-[85%] ml-auto border border-emerald-300">
+                                    <i class="fa-solid fa-microphone text-emerald-700 mr-1"></i> <strong>Mensagem de voz enviada (0:05)</strong>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- Ações inferiores -->
+                        <div class="p-4 bg-white border-t space-y-2.5">
+                            ${!s.whatsappVoiceSent ? `
+                                <button onclick="simWhatsAppSendVoice()" class="w-full btn-senior bg-teal-700 text-white hover:bg-teal-800 text-sm">
+                                    <i class="fa-solid fa-microphone"></i>
+                                    <span>1. Enviar Mensagem de Voz</span>
+                                </button>
+                            ` : ''}
+                            <button onclick="simWhatsAppStartVideo()" class="w-full btn-senior bg-emerald-600 text-white hover:bg-emerald-700 text-sm">
+                                <i class="fa-solid fa-video"></i>
+                                <span>2. Fazer Videochamada Agora</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function simWhatsAppSendVoice() {
+            appState.simulatorProgress.whatsappVoiceSent = true;
+            showToast('Mensagem de voz enviada! Agora experimente a Videochamada.');
+            renderApp();
+        }
+        function simWhatsAppStartVideo() {
+            appState.simulatorProgress.whatsappVideoActive = true;
+            renderApp();
+        }
+        function simWhatsAppFinish() {
+            appState.simulatorProgress.whatsappVideoActive = false;
+            appState.simulatorProgress.step = 2;
+            renderApp();
+        }
+
+        /* --- SIMULADOR 5: JOGO 'VERDADEIRO OU BURLA?' --- */
+        const SCAM_QUESTIONS = [
+            {
+                sender: '+351 960 000 111 (Número Desconhecido)',
+                message: 'Olá Pai, o meu telemóvel caiu à água e avariou. Este é o meu número novo. Podes fazer-me uma transferência MB WAY de 280€ urgente? Amanhã devolvo-te.',
+                isScam: true,
+                explanation: 'É BURLA! Este é o famoso golpe do "Olá Pai / Olá Mãe". Nunca transfira dinheiro para números desconhecidos sem ligar primeiro para o número antigo do seu filho.'
+            },
+            {
+                sender: 'SNS 24 (Mensagem Oficial)',
+                message: 'SNS24: Lembrete da sua consulta no Centro de Saúde amanhã às 10:30. Não necessita responder a esta mensagem.',
+                isScam: false,
+                explanation: 'É VERDADEIRO E SEGURO! O SNS 24 envia lembretes de consultas sem pedir dinheiro, sem pedir senhas e sem links suspeitos.'
+            },
+            {
+                sender: 'CTT-AVISO (Número Estrangeiro)',
+                message: 'CTT: A sua encomenda está retida na alfândega. Clique em http://ctt-pagar-taxa-falsa.com para pagar 2,99€ e desbloquear.',
+                isScam: true,
+                explanation: 'É BURLA! Os CTT nunca pedem dados do cartão bancário através de links estranhos enviados por SMS.'
+            },
+            {
+                sender: 'Caixa Geral / Banco (Chamada Telefónica)',
+                message: 'Um senhor liga a dizer que é do seu banco e pede o código de 6 números que acabou de receber no telemóvel para "cancelar uma compra".',
+                isScam: true,
+                explanation: 'É BURLA! Nenhum funcionário bancário pede os seus códigos por telefone. Desligue imediatamente a chamada.'
+            }
+        ];
+
+        function renderSimScamQuiz() {
+            const s = appState.simulatorProgress;
+            const total = SCAM_QUESTIONS.length;
+
+            if (s.quizIndex >= total) {
+                return renderSimulatorSuccess(
+                    'seguranca',
+                    `Acertou em ${s.quizScore} de ${total} situações! Está muito mais protegido contra burlas.`,
+                    'Lembre-se sempre: na dúvida, não carregue em nada e peça opinião a um familiar.'
+                );
+            }
+
+            const q = SCAM_QUESTIONS[s.quizIndex];
+
+            return `
+                <div class="max-w-xl mx-auto space-y-5">
+                    <div class="flex items-center justify-between text-sm font-bold" style="color: var(--text-secondary);">
+                        <span>Situação ${s.quizIndex + 1} de ${total}</span>
+                        <span>Pontuação: ${s.quizScore}</span>
+                    </div>
+
+                    <!-- Cartão a imitar uma mensagem no telemóvel -->
+                    <div class="p-5 rounded-2xl border-2 bg-slate-50 text-slate-900 border-slate-300 shadow-sm space-y-3">
+                        <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-600 border-b pb-2">
+                            <i class="fa-solid fa-comment-dots text-base text-blue-700"></i>
+                            <span>Remetente: ${q.sender}</span>
+                        </div>
+                        <p class="text-base md:text-lg font-semibold leading-relaxed">
+                            "${q.message}"
+                        </p>
+                    </div>
+
+                    ${!s.quizAnswered ? `
+                        <div class="space-y-3">
+                            <p class="font-extrabold text-center text-lg">O que acha desta mensagem?</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <button onclick="answerScamQuiz(false)" class="btn-senior bg-emerald-700 text-white hover:bg-emerald-800 py-4 text-lg">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    <span>É Verdadeiro</span>
+                                </button>
+                                <button onclick="answerScamQuiz(true)" class="btn-senior bg-red-700 text-white hover:bg-red-800 py-4 text-lg">
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                    <span>É Burla!</span>
+                                </button>
+                            </div>
+                        </div>
+                    ` : `
+                        <div class="p-5 rounded-2xl border-2 ${s.quizLastCorrect ? 'bg-emerald-50 border-emerald-600 text-emerald-950' : 'bg-amber-50 border-amber-600 text-amber-950'} space-y-3 fade-in">
+                            <p class="font-extrabold text-lg flex items-center gap-2">
+                                ${s.quizLastCorrect
+                                    ? '<i class="fa-solid fa-circle-check text-emerald-600 text-2xl"></i> <span>Acertou em cheio!</span>'
+                                    : '<i class="fa-solid fa-circle-info text-amber-600 text-2xl"></i> <span>Atenção a este detalhe:</span>'}
+                            </p>
+                            <p class="text-base leading-relaxed">${q.explanation}</p>
+                            <button onclick="nextScamQuestion()" class="btn-senior btn-primary w-full mt-2">
+                                <span>${s.quizIndex + 1 < total ? 'Próxima Situação' : 'Ver Resultado Final'}</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function answerScamQuiz(userSaysScam) {
+            const s = appState.simulatorProgress;
+            const q = SCAM_QUESTIONS[s.quizIndex];
+            const correct = (userSaysScam === q.isScam);
+            s.quizAnswered = true;
+            s.quizLastCorrect = correct;
+            if (correct) s.quizScore++;
+            renderApp();
+        }
+
+        function nextScamQuestion() {
+            const s = appState.simulatorProgress;
+            s.quizIndex++;
+            s.quizAnswered = false;
+            renderApp();
+        }
+
+        /* --- ECRÃ DE SUCESSO COMUM AOS SIMULADORES --- */
+        function renderSimulatorSuccess(moduleId, titleText, encouragementText) {
+            return `
+                <div class="max-w-lg mx-auto text-center p-6 md:p-8 rounded-2xl border-4 border-emerald-500 bg-emerald-50/90 text-slate-900 space-y-5 fade-in">
+                    <div class="w-20 h-20 mx-auto rounded-full bg-emerald-600 text-white flex items-center justify-center text-4xl shadow-md">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-emerald-950">${titleText}</h3>
+                    <p class="text-base text-slate-800">${encouragementText}</p>
+
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                        <button onclick="markModuleCompleted('${moduleId}'); goHome();" class="btn-senior btn-success text-base px-6">
+                            <i class="fa-solid fa-check"></i>
+                            <span>Guardar Progresso e Voltar</span>
+                        </button>
+                        <button onclick="resetSimulatorState('${moduleId}'); renderApp();" class="btn-senior bg-white text-slate-900 border-slate-400 text-base px-5">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            <span>Treinar Outra Vez</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* --------------------------------------------------------------------------
+           8. INICIALIZAÇÃO DA APLICAÇÃO
+           -------------------------------------------------------------------------- */
+        function renderApp() {
+            const container = document.getElementById('app-container');
+            if (!container) return;
+
+            if (appState.currentView === 'module' && appState.activeModuleId) {
+                container.innerHTML = renderModule();
+            } else {
+                container.innerHTML = renderHome();
+            }
+        }
+
+        window.onload = function () {
+            loadState();
+            renderApp();
+            // Pré-carregar vozes do navegador caso disponíveis
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+            }
+        };
+    </script>
+</body>
+</html>
